@@ -68,7 +68,7 @@ export const Navbar: React.FC = () => {
             onClick={(e) => handleNavClick(e, '#hero')}
             className="flex items-center gap-2 group font-mono text-sm tracking-tight font-semibold"
           >
-            <div className="w-7 h-7 rounded-lg bg-accent-500/10 dark:bg-accent-500/20 text-accent-600 dark:text-accent-400 border border-accent-500/20 flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="w-7 h-7 rounded-lg bg-accent-500/10 dark:bg-accent-500/20 text-accent-600 dark:text-accent-400 border border-accent-500/20 flex items-center justify-center">
               <Terminal className="w-3.5 h-3.5" />
             </div>
             <div className="flex items-center">
