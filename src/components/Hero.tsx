@@ -119,7 +119,7 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400">
+                <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-accent-600 dark:text-accent-400">
                   100%
                 </div>
                 <div className="text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-0.5">

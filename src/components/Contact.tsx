@@ -332,7 +332,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3 pt-3 border-t border-border-light/60 dark:border-border-dark/60">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                <div className="p-2 rounded-lg bg-accent-500/10 text-accent-600 dark:text-accent-400 shrink-0">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
