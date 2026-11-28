@@ -25,13 +25,12 @@ export const LanguageToggle: React.FC = () => {
         }`}
         aria-label="Selecionar Português"
       >
-        {language === 'pt' && (
-          <motion.div
-            layoutId="lang-pill"
-            className="absolute inset-0 bg-accent-600 dark:bg-accent-500 rounded"
-            transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-          />
-        )}
+        <motion.div
+          layoutId="lang-pill"
+          animate={{ opacity: language === 'pt' ? 1 : 0 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+          className="absolute inset-0 bg-accent-600 dark:bg-accent-500 rounded"
+        />
         <span className="relative z-10">PT</span>
       </button>
 
@@ -46,13 +45,12 @@ export const LanguageToggle: React.FC = () => {
         }`}
         aria-label="Select English"
       >
-        {language === 'en' && (
-          <motion.div
-            layoutId="lang-pill"
-            className="absolute inset-0 bg-accent-600 dark:bg-accent-500 rounded"
-            transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-          />
-        )}
+        <motion.div
+          layoutId="lang-pill"
+          animate={{ opacity: language === 'en' ? 1 : 0 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+          className="absolute inset-0 bg-accent-600 dark:bg-accent-500 rounded"
+        />
         <span className="relative z-10">EN</span>
       </button>
     </div>
