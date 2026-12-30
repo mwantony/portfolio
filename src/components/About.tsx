@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Zap, Layers, Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Zap, Layers, Briefcase, Calendar, MapPin, CheckCircle2, FileText, ExternalLink, Download, Maximize2, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { experienceData } from '../data/experience';
+import { profileData } from '../data/profile';
 import { useLanguage } from '../context/LanguageContext';
 
-export const About: React.FC = () => {
+interface AboutProps {
+  onOpenResume?: () => void;
+}
+
+export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const [resumeLoading, setResumeLoading] = useState(true);
 
   const pillars = [
     {
@@ -175,6 +181,91 @@ export const About: React.FC = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* Resume Preview */}
+        <div id="resume" className="pt-16 mt-16 border-t border-border-light dark:border-border-dark">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
+                <span className="w-2 h-2 rounded-full bg-accent-500"></span>
+                {t('resume.sectionTag')}
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-txt-light-primary dark:text-txt-dark-primary mb-1">
+                {t('resume.title')}
+              </h3>
+              <p className="text-sm text-txt-light-secondary dark:text-txt-dark-secondary max-w-xl">
+                {t('resume.subtitle')}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {onOpenResume && (
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary text-xs font-medium hover:border-accent-500 transition-colors"
+                >
+                  <Maximize2 className="w-3.5 h-3.5 text-accent-500" />
+                  <span>{t('resume.expand')}</span>
+                </button>
+              )}
+              <a
+                href={profileData.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary text-xs font-medium hover:border-accent-500 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>{t('resume.openDocs')}</span>
+              </a>
+              <a
+                href={profileData.resumeDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-txt-light-primary text-white dark:bg-white dark:text-zinc-950 text-xs font-medium hover:opacity-90 transition-opacity"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>{t('resume.downloadPdf')}</span>
+              </a>
+            </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="modern-card rounded-2xl overflow-hidden shadow-sm"
+          >
+            {/* Preview Toolbar */}
+            <div className="px-4 py-3 border-b border-border-light dark:border-border-dark flex items-center justify-between gap-3 bg-canvas-light/60 dark:bg-canvas-dark/60 text-xs font-mono text-txt-light-secondary dark:text-txt-dark-secondary">
+              <span className="flex items-center gap-2 truncate">
+                <FileText className="w-3.5 h-3.5 text-accent-500 shrink-0" />
+                <span className="truncate">{t('resume.fileName')}</span>
+              </span>
+              <span className="px-2 py-0.5 rounded bg-accent-500/10 text-accent-600 dark:text-accent-400 text-[10px] shrink-0">
+                GOOGLE DOCS
+              </span>
+            </div>
+
+            {/* Embedded Preview Frame */}
+            <div className="relative h-[460px] sm:h-[580px] bg-zinc-100 dark:bg-zinc-900">
+              {resumeLoading && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-txt-light-secondary dark:text-txt-dark-secondary">
+                  <Loader2 className="w-5 h-5 animate-spin text-accent-500" />
+                  <span>{t('resume.loading')}</span>
+                </div>
+              )}
+              <iframe
+                src={profileData.resumePreviewUrl}
+                title={t('resume.title')}
+                loading="lazy"
+                onLoad={() => setResumeLoading(false)}
+                className="w-full h-full border-0 relative z-10"
+              />
+            </div>
+          </motion.div>
         </div>
 
       </div>

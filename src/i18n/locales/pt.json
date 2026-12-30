@@ -63,6 +63,17 @@
       "desc": "Domínio técnico de ponta a ponta, conectando interfaces ricas a infraestruturas robustas."
     }
   },
+  "resume": {
+    "sectionTag": "Documento",
+    "title": "Currículo",
+    "subtitle": "Visualize meu currículo atualizado diretamente abaixo, abra no Google Docs ou baixe em PDF.",
+    "fileName": "curriculo_antony.pdf",
+    "expand": "Expandir",
+    "openDocs": "Abrir no Google Docs",
+    "downloadPdf": "Baixar PDF",
+    "close": "Fechar",
+    "loading": "Carregando pré-visualização..."
+  },
   "skills": {
     "sectionTag": "Expertise Técnica",
     "title": "Habilidades & Stack",

@@ -1,10 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail, ExternalLink, Code2, Sparkles, Layers } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail, FileText, Code2, Sparkles, Layers } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { profileData } from '../data/profile';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenResume?: () => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   const { t } = useTranslation();
 
   return (
@@ -70,6 +74,17 @@ export const Hero: React.FC = () => {
                 <Mail className="w-4 h-4 text-accent-500" />
                 <span>{t('hero.ctaContact')}</span>
               </a>
+
+              {onOpenResume && (
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary font-medium text-sm hover:border-accent-500 dark:hover:border-accent-400 transition-colors"
+                >
+                  <FileText className="w-4 h-4 text-accent-500" />
+                  <span>{t('hero.ctaResume')}</span>
+                </button>
+              )}
 
               {/* Social Link Badges */}
               <div className="flex items-center gap-2 pl-2">

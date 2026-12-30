@@ -13,5 +13,7 @@ export const profileData = {
     pt: 'Disponível para novos projetos e posições sênior',
     en: 'Available for high-impact projects & senior roles',
   },
-  resumeUrl: '#',
+  resumeUrl: 'https://docs.google.com/document/d/1Ah5W49Ago4xYMoYqBy5rbqF3b62g_4Dzr2diXvb0A28/edit?usp=sharing',
+  resumePreviewUrl: 'https://docs.google.com/document/d/1Ah5W49Ago4xYMoYqBy5rbqF3b62g_4Dzr2diXvb0A28/preview',
+  resumeDownloadUrl: 'https://docs.google.com/document/d/1Ah5W49Ago4xYMoYqBy5rbqF3b62g_4Dzr2diXvb0A28/export?format=pdf',
 };

@@ -63,6 +63,17 @@
       "desc": "End-to-end technical mastery, bridging elegant interfaces with rock-solid infrastructure."
     }
   },
+  "resume": {
+    "sectionTag": "Document",
+    "title": "Resume",
+    "subtitle": "Preview my latest resume directly below, open it in Google Docs, or download as PDF.",
+    "fileName": "antony_resume.pdf",
+    "expand": "Expand",
+    "openDocs": "Open in Google Docs",
+    "downloadPdf": "Download PDF",
+    "close": "Close",
+    "loading": "Loading preview..."
+  },
   "skills": {
     "sectionTag": "Technical Expertise",
     "title": "Skills & Stack",
