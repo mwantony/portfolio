@@ -25,11 +25,11 @@ export const Projects: React.FC = () => {
   );
 
   return (
-    <section id="projects" className="py-24 border-t border-border-light dark:border-border-dark relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-16 sm:py-24 border-t border-border-light dark:border-border-dark relative">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
               <span className="w-2 h-2 rounded-full bg-accent-500"></span>
@@ -44,7 +44,7 @@ export const Projects: React.FC = () => {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark self-start md:self-auto">
+          <div className="flex flex-nowrap gap-1.5 p-1 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark w-full sm:w-auto self-start md:self-auto overflow-x-auto scrollbar-hide max-w-full" style={{ scrollbarWidth: 'none' }}>
             {filterTabs.map((tab) => {
               const isSelected = activeCategory === tab.key;
               return (
@@ -52,7 +52,7 @@ export const Projects: React.FC = () => {
                   key={tab.key}
                   onClick={() => setActiveCategory(tab.key)}
                   type="button"
-                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`relative shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     isSelected
                       ? 'text-white'
                       : 'text-txt-light-secondary dark:text-txt-dark-secondary hover:text-txt-light-primary dark:hover:text-txt-dark-primary'
@@ -118,7 +118,7 @@ export const Projects: React.FC = () => {
                 </div>
 
                 {/* Card Body */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <h3
                       onClick={() => setSelectedProject(project)}

@@ -34,11 +34,11 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
   ];
 
   return (
-    <section id="about" className="py-24 border-t border-border-light dark:border-border-dark relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-16 sm:py-24 border-t border-border-light dark:border-border-dark relative">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
             <span className="w-2 h-2 rounded-full bg-accent-500"></span>
             {t('about.sectionTag')}
@@ -52,7 +52,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
         </div>
 
         {/* Narrative & Engineering Pillars (Asymmetric Grid) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-14 sm:mb-20">
           
           {/* Left: Professional Narrative (7 cols) */}
           <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-txt-light-secondary dark:text-txt-dark-secondary leading-relaxed">
@@ -128,7 +128,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
                   }`}
                 />
 
-                <div className="modern-card rounded-2xl p-6">
+                <div className="modern-card rounded-2xl p-4 sm:p-6">
                   {/* Role & Company Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <div>
@@ -199,14 +199,14 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
               {onOpenResume && (
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary text-xs font-medium hover:border-accent-500 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary text-xs font-medium hover:border-accent-500 transition-colors"
                 >
-                  <Maximize2 className="w-3.5 h-3.5 text-accent-500" />
+                  <Maximize2 className="w-3.5 h-3.5 text-accent-500 shrink-0" />
                   <span>{t('resume.expand')}</span>
                 </button>
               )}
@@ -214,18 +214,18 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
                 href={profileData.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary text-xs font-medium hover:border-accent-500 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary text-xs font-medium hover:border-accent-500 transition-colors"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>{t('resume.openDocs')}</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t('resume.openDocs')}</span>
               </a>
               <a
                 href={profileData.resumeDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-txt-light-primary text-white dark:bg-white dark:text-zinc-950 text-xs font-medium hover:opacity-90 transition-opacity"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-txt-light-primary text-white dark:bg-white dark:text-zinc-950 text-xs font-medium hover:opacity-90 transition-opacity"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>{t('resume.downloadPdf')}</span>
               </a>
             </div>
@@ -250,7 +250,7 @@ export const About: React.FC<AboutProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Embedded Preview Frame */}
-            <div className="relative h-[460px] sm:h-[580px] bg-zinc-100 dark:bg-zinc-900">
+            <div className="relative h-[380px] sm:h-[580px] bg-zinc-100 dark:bg-zinc-900">
               {resumeLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-txt-light-secondary dark:text-txt-dark-secondary">
                   <Loader2 className="w-5 h-5 animate-spin text-accent-500" />

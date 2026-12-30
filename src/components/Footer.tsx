@@ -14,9 +14,9 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-border-light dark:border-border-dark py-12 bg-surface-light/40 dark:bg-canvas-dark/40 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-10">
+    <footer className="border-t border-border-light dark:border-border-dark py-10 sm:py-12 bg-surface-light/40 dark:bg-canvas-dark/40 relative">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-8 sm:mb-10">
           
           {/* Brand & Mission (6 cols) */}
           <div className="md:col-span-6 space-y-3">

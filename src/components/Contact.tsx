@@ -117,11 +117,11 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 border-t border-border-light dark:border-border-dark relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-16 sm:py-24 border-t border-border-light dark:border-border-dark relative">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
             <span className="w-2 h-2 rounded-full bg-accent-500"></span>
             {t('contact.sectionTag')}
@@ -134,11 +134,11 @@ export const Contact: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
           {/* Contact Form (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="modern-card p-6 sm:p-8 rounded-2xl">
+            <div className="modern-card p-5 sm:p-8 rounded-2xl">
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 
                 {/* Form Status Banner */}

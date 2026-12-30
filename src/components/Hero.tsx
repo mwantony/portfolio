@@ -12,13 +12,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   const { t } = useTranslation();
 
   return (
-    <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section id="hero" className="relative pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-40 md:pb-32 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Main Hero Content (8 cols) */}
           <motion.div
-            className="lg:col-span-8 flex flex-col items-start"
+            className="lg:col-span-8 flex flex-col items-center text-center sm:items-start sm:text-left"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -40,8 +40,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </motion.div> */}
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] mb-6">
-              <span className="block text-txt-light-secondary dark:text-txt-dark-secondary text-lg sm:text-2xl font-mono font-medium mb-2">
+            <h1 className="text-[2.15rem] sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] sm:leading-[1.08] mb-5 sm:mb-6">
+              <span className="block text-txt-light-secondary dark:text-txt-dark-secondary text-base sm:text-2xl font-mono font-medium mb-2">
                 {t('hero.greeting')} <span className="text-txt-light-primary dark:text-txt-dark-primary font-bold">{t('hero.name')}</span>
               </span>
               <span className="text-txt-light-primary dark:text-txt-dark-primary">
@@ -50,74 +50,78 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </h1>
 
             {/* High Impact Tagline & Bio */}
-            <p className="text-lg sm:text-xl text-txt-light-primary dark:text-txt-dark-primary font-medium max-w-2xl mb-4 leading-relaxed">
+            <p className="text-base sm:text-xl text-txt-light-primary dark:text-txt-dark-primary font-medium max-w-2xl mb-3 sm:mb-4 leading-relaxed">
               {t('hero.tagline')}
             </p>
-            <p className="text-sm sm:text-base text-txt-light-secondary dark:text-txt-dark-secondary max-w-2xl mb-8 leading-relaxed">
+            <p className="text-sm sm:text-base text-txt-light-secondary dark:text-txt-dark-secondary max-w-2xl mb-7 sm:mb-8 leading-relaxed">
               {t('hero.bio')}
             </p>
 
             {/* Call To Actions */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-10">
+            <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 mb-9 sm:mb-10">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-txt-light-primary text-white dark:bg-white dark:text-zinc-950 font-medium text-sm shadow-sm hover:opacity-95 hover:shadow-md transition-all duration-200 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-txt-light-primary text-white dark:bg-white dark:text-zinc-950 font-medium text-sm shadow-sm hover:opacity-95 hover:shadow-md transition-all duration-200 group"
               >
                 <span>{t('hero.ctaProjects')}</span>
                 <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
               </a>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary font-medium text-sm hover:border-accent-500 dark:hover:border-accent-400 transition-colors"
-              >
-                <Mail className="w-4 h-4 text-accent-500" />
-                <span>{t('hero.ctaContact')}</span>
-              </a>
-
-              {onOpenResume && (
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary font-medium text-sm hover:border-accent-500 dark:hover:border-accent-400 transition-colors"
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3.5">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary font-medium text-xs sm:text-sm hover:border-accent-500 dark:hover:border-accent-400 transition-colors"
                 >
-                  <FileText className="w-4 h-4 text-accent-500" />
-                  <span>{t('hero.ctaResume')}</span>
-                </button>
-              )}
+                  <Mail className="w-4 h-4 text-accent-500 shrink-0" />
+                  <span className="truncate">{t('hero.ctaContact')}</span>
+                </a>
+
+                {onOpenResume && (
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-primary dark:text-txt-dark-primary font-medium text-xs sm:text-sm hover:border-accent-500 dark:hover:border-accent-400 transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-accent-500 shrink-0" />
+                    <span className="truncate">{t('hero.ctaResume')}</span>
+                  </button>
+                )}
+              </div>
 
               {/* Social Link Badges */}
-              <div className="flex items-center gap-2 pl-2">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-2 sm:pl-2">
                 <a
                   href={profileData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-secondary dark:text-txt-dark-secondary hover:text-txt-light-primary dark:hover:text-txt-dark-primary hover:border-accent-500 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3 sm:p-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-secondary dark:text-txt-dark-secondary hover:text-txt-light-primary dark:hover:text-txt-dark-primary hover:border-accent-500 transition-colors text-xs font-medium"
                   aria-label="GitHub Profile"
                   title="GitHub"
                 >
-                  <Github className="w-4 h-4" />
+                  <Github className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">GitHub</span>
                 </a>
                 <a
                   href={profileData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-secondary dark:text-txt-dark-secondary hover:text-txt-light-primary dark:hover:text-txt-dark-primary hover:border-accent-500 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3 sm:p-3 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-txt-light-secondary dark:text-txt-dark-secondary hover:text-txt-light-primary dark:hover:text-txt-dark-primary hover:border-accent-500 transition-colors text-xs font-medium"
                   aria-label="LinkedIn Profile"
                   title="LinkedIn"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">LinkedIn</span>
                 </a>
               </div>
             </div>
 
             {/* Quick Modernist Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-border-light dark:border-border-dark w-full max-w-xl">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-border-light dark:border-border-dark w-full max-w-xl">
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-txt-light-primary dark:text-txt-dark-primary">
                   5+
                 </div>
-                <div className="text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-0.5">
+                <div className="text-[11px] sm:text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-1 leading-snug">
                   {t('hero.statExperience')}
                 </div>
               </div>
@@ -125,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-accent-600 dark:text-accent-400">
                   35+
                 </div>
-                <div className="text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-0.5">
+                <div className="text-[11px] sm:text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-1 leading-snug">
                   {t('hero.statProjects')}
                 </div>
               </div>
@@ -133,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-accent-600 dark:text-accent-400">
                   100%
                 </div>
-                <div className="text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-0.5">
+                <div className="text-[11px] sm:text-xs text-txt-light-secondary dark:text-txt-dark-secondary font-mono mt-1 leading-snug">
                   {t('hero.statSatisfaction')}
                 </div>
               </div>

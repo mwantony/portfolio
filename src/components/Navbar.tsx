@@ -56,8 +56,8 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
         isScrolled
-          ? 'bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md border-border-light/80 dark:border-border-dark/80 shadow-sm py-3'
-          : 'bg-transparent border-transparent py-5'
+          ? 'bg-surface-light/85 dark:bg-surface-dark/85 backdrop-blur-md border-border-light/80 dark:border-border-dark/80 shadow-sm py-3'
+          : 'bg-transparent border-transparent py-3.5 sm:py-5'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -143,9 +143,9 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="sm:hidden border-b border-border-light dark:border-border-dark bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md px-4 py-4"
+            className="sm:hidden border-b border-border-light dark:border-border-dark bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md shadow-lg px-5 py-4"
           >
-            <nav className="flex flex-col gap-2">
+            <nav className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
                   key={link.key}

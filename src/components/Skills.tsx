@@ -69,11 +69,11 @@ export const Skills: React.FC = () => {
   );
 
   return (
-    <section id="skills" className="py-24 border-t border-border-light dark:border-border-dark relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="py-16 sm:py-24 border-t border-border-light dark:border-border-dark relative">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">
               <span className="w-2 h-2 rounded-full bg-accent-500"></span>
@@ -88,7 +88,7 @@ export const Skills: React.FC = () => {
           </div>
 
           {/* Category Filter Tabs */}
-          <div className="flex gap-1.5 p-1 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark self-start md:self-auto overflow-x-auto scrollbar-hide max-w-full" style={{ scrollbarWidth: 'none' }}>
+          <div className="flex gap-1.5 p-1 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark w-full sm:w-auto self-start md:self-auto overflow-x-auto scrollbar-hide max-w-full" style={{ scrollbarWidth: 'none' }}>
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.key;
               return (
@@ -119,7 +119,7 @@ export const Skills: React.FC = () => {
         {/* Skills Grid */}
         <motion.div
           layout
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
         >
           <AnimatePresence>
             {filteredSkills.map((skill) => {
@@ -132,19 +132,19 @@ export const Skills: React.FC = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.25 }}
-                  className="modern-card p-4 rounded-xl group relative overflow-hidden"
+                  className="modern-card p-3.5 sm:p-4 rounded-xl group relative overflow-hidden flex flex-col justify-between"
                 >
                   {/* Featured dot */}
                   {skill.featured && (
                     <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-accent-500" title="Key Stack" />
                   )}
 
-                  <div className="flex items-center gap-3 mb-2.5">
+                  <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5">
                     <div className="p-2 rounded-lg bg-surface-light dark:bg-canvas-dark border border-border-light dark:border-border-dark text-txt-light-primary dark:text-txt-dark-primary group-hover:text-accent-500 group-hover:border-accent-500/50 transition-colors shrink-0">
-                      <IconComponent className="w-5 h-5" />
+                      <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-txt-light-primary dark:text-txt-dark-primary tracking-tight leading-snug">
+                    <div className="min-w-0">
+                      <h3 className="text-xs sm:text-sm font-semibold text-txt-light-primary dark:text-txt-dark-primary tracking-tight leading-snug truncate">
                         {skill.name}
                       </h3>
                       <span className="text-[10px] font-mono uppercase tracking-wider text-txt-light-secondary dark:text-txt-dark-secondary">
@@ -153,9 +153,9 @@ export const Skills: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono pt-2 border-t border-border-light/60 dark:border-border-dark/60 text-txt-light-secondary dark:text-txt-dark-secondary">
-                    <span>{t(`skills.level.${skill.level}`)}</span>
-                    <span className="text-accent-600 dark:text-accent-400 font-medium">
+                  <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:justify-between text-[10px] sm:text-[11px] font-mono pt-2 border-t border-border-light/60 dark:border-border-dark/60 text-txt-light-secondary dark:text-txt-dark-secondary">
+                    <span className="leading-tight">{t(`skills.level.${skill.level}`)}</span>
+                    <span className="text-accent-600 dark:text-accent-400 font-medium shrink-0">
                       {skill.yearsOfExperience}+ {t('skills.yearsSuffix')}
                     </span>
                   </div>
